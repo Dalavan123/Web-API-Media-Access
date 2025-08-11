@@ -1,0 +1,59 @@
+:root {
+  --radius: 16px;
+  --border: #e5e7eb;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(12px, 2vw, 24px);
+  display: grid;
+  gap: 12px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.btn {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.select {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.video-shell {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* håller proportioner när bredden ändras */
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.video-shell video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* beskär snyggt om proportioner inte matchar */
+}
+
+/* Lite snällare på riktigt små skärmar */
+@media (max-width: 480px) {
+  .video-shell {
+    aspect-ratio: 3 / 4;
+  }
+  .btn {
+    padding: 0.9rem 1rem;
+  } /* större touch-targets */
+}
